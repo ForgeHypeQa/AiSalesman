@@ -180,3 +180,7 @@ header.spread{flex-wrap:wrap;gap:8px}
 .shopnav .actions>.sellerbtn{min-height:42px}
 @media(max-width:740px){.shopnav .actions{gap:10px}.shopnav .actions>.sellerbtn{min-height:36px;padding:7px 10px;font-size:12px;gap:5px}.sellerbtn svg{width:15px;height:15px}}
 @media(max-width:400px){.shopnav .actions>button[aria-label=Wishlist]{display:none}}
+
+/* line under the hero headline, shown on phones too */
+.hero .copy .herosub{display:block;color:#fff;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-size:clamp(18px,1.6vw,24px);line-height:1.4;max-width:460px;margin:-14px 0 28px;text-shadow:0 1px 8px #2a120a66}
+@media(max-width:740px){.hero .copy .herosub{font-size:16px;margin:-6px 0 16px}}
