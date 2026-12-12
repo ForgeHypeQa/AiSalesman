@@ -17,8 +17,8 @@ function shop() {
 }
 function showHero(dir = 0) {
   UI.slide = (UI.slide + dir + 2) % 2;
-  const [file, title, action, t, i] = slides[UI.slide];
-  document.getElementById('banner').innerHTML = `<img class="campaign" src="${asset('assets/images/banners/' + file + '.webp')}" alt="" style="object-position:${UI.slide ? 67 : 59}% 30%"><div class="copy"><span class="overline">Power Ladies &nbsp; / &nbsp; Dhaka</span><h1>${title}</h1>${btn(action + ic(11, 18), 'choose(' + t + ')', 'darkbtn')}</div><div class="slide row"><button aria-label="Previous collection" onclick="showHero(-1)">${ic(14, 18)}</button><span>0${UI.slide + 1} &nbsp; / &nbsp; 02</span><button aria-label="Next collection" onclick="showHero(1)">${ic(10, 18)}</button></div>`;
+  const [file, title, action, t, i, line] = slides[UI.slide];
+  document.getElementById('banner').innerHTML = `<img class="campaign" src="${asset('assets/images/banners/' + file + '.webp')}" alt="" style="object-position:${UI.slide ? 67 : 59}% 30%"><div class="copy"><span class="overline">Power Ladies &nbsp; / &nbsp; Dhaka</span><h1>${title}</h1>${line ? '<p class="herosub">' + line + '</p>' : ''}${btn(action + ic(11, 18), 'choose(' + t + ')', 'darkbtn')}</div><div class="slide row"><button aria-label="Previous collection" onclick="showHero(-1)">${ic(14, 18)}</button><span>0${UI.slide + 1} &nbsp; / &nbsp; 02</span><button aria-label="Next collection" onclick="showHero(1)">${ic(10, 18)}</button></div>`;
   document.querySelector('.fab').onclick = () => openChat(3, i);
 }
 function visit() { pop('Power Ladies', '<div class="contact">' + contact() + '</div>'); }

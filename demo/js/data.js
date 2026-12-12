@@ -56,9 +56,9 @@ const lineUp = [
 // Order of pieces on the storefront shelf.
 const sequence = [12, 10, 19, 20, 8, 23, 15, 9, 21, 25, 13, 16, 26, 28, 6, 11, 17, 14, 27, 1, 29, 3, 18, 24, 2, 22, 31, 4, 0, 7, 30, 5];
 
-// [banner file, headline, button label, category, product the assistant opens on]
+// [banner file, headline, button label, category, product the assistant opens on, line under the headline]
 const slides = [
-  ['saree-edit', 'Elegance is <em>power</em>', 'Shop sarees', 1, 8],
+  ['saree-edit', 'Grace is her <em>power</em>', 'Shop sarees', 1, 8, 'For the woman who leads with elegance.'],
   ['winter-layers', 'Winter <em>Layers</em>', 'Shop shawls', 4, 19]
 ];
 
