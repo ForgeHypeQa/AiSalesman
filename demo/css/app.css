@@ -1,0 +1,177 @@
+/* New sections added on top of the Power Ladies baseline:
+   customer chat, order tracking, three-pane inbox, orders table, AI training, AI agent. */
+
+textarea{font:inherit;color:inherit;width:100%;border:0;background:#f5f6f9;border-radius:10px;padding:13px;resize:vertical;display:block}
+label textarea{margin-top:7px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.sx{background:#eef0f4;color:#566076}
+.wrapping{flex-wrap:wrap}
+.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.lead{margin:-14px 0 20px}
+.headact{gap:4px}
+.chipset{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.chipset button,.chips button{padding:8px 13px;border:1px solid #e3dcdf;border-radius:20px;background:#fff;font-weight:500;font-size:13px;color:#4a3f45;white-space:nowrap}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.col{display:flex;flex-direction:column;gap:20px;min-width:0}
+.who{font-size:11.5px;margin:6px 4px 0;color:var(--m)}
+.sysnote{margin:14px auto;padding:9px 14px;border:1px solid #f1c9da;background:#fff7fa;border-radius:12px;font-size:13px;color:#6d2444;text-align:center;max-width:92%}
+
+/* size and delivery choices */
+.sizes{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center}
+.sizes button{min-width:48px;min-height:44px;padding:8px 14px;border:1px solid #ddd5d2;border-radius:12px;background:#fff;font-weight:550}
+.sizes button.on,.sizes button[aria-pressed=true]{background:#221e20;color:#fff;border-color:#221e20}
+.sizes small{width:100%;margin-top:2px}
+
+/* ---------- customer chat ---------- */
+.cchat{max-width:560px;margin:0 auto;height:100dvh;display:flex;flex-direction:column;background:#fff;border-inline:1px solid #ece6e7}
+.chead{display:flex;align-items:center;gap:11px;padding:12px 14px;border-bottom:1px solid var(--l)}
+.chead small{margin-top:2px}
+.cbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#faf7f8;border-bottom:1px solid var(--l);overflow-x:auto}
+.cbar .row{gap:6px}
+.chan{padding:5px 9px 5px 5px;border-radius:18px;border:1px solid transparent;font-size:13px;gap:6px;min-height:36px}
+.chan.on{background:#fff;border-color:#e3d3da;color:var(--b)}
+.chan:not(.on) span:last-child{display:none}
+.cmsgs{flex:1;overflow-y:auto;padding:10px 16px 6px}
+.cmsgs .bubble{margin:6px 0}
+.cmsgs .who{margin:12px 4px -2px}
+.cintro{text-align:center;padding:9vh 20px 20px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pcard{border:1px solid #e9e2e5;border-radius:16px;padding:13px;margin:6px 0 10px;max-width:330px;display:flex;flex-direction:column;gap:11px;background:#fff}
+.pcard .item{width:58px;height:70px}
+.pcard label{margin:0}
+.pcard .spread{font-size:14px}
+.pcard small{margin:0}
+.prail{display:flex;gap:9px;overflow-x:auto;margin:6px 0 10px;padding-bottom:4px}
+.pmini{flex:0 0 122px;flex-direction:column;align-items:stretch;text-align:left;gap:5px;padding:7px;border:1px solid #e9e2e5;border-radius:14px;background:#fff;font-weight:400}
+.pmini .item{width:100%;height:auto;aspect-ratio:4/5}
+.pmini b{font-size:13px;line-height:1.25}
+.pmini span{font-size:13px;color:var(--m)}
+.voice{display:inline-flex;align-items:center;gap:9px}
+.shot{display:block;margin-bottom:8px}
+.shot .item{width:120px;height:150px;border-radius:12px;display:block}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:8px 14px;border-top:1px solid var(--l);scrollbar-width:none}
+.ccomposer{display:flex;align-items:center;gap:8px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}
+.ccomposer input{border-radius:22px}
+.ccomposer .round{width:44px;height:44px}
+
+/* ---------- order tracking ---------- */
+.track{max-width:560px;margin:0 auto;padding:8px 16px 60px;display:flex;flex-direction:column;gap:14px}
+.trackhead{background:#291a22;color:#fff;border-radius:21px;padding:26px 24px}
+.trackhead h1{font-size:40px;margin:8px 0 6px}
+.trackhead p{color:#e2d5db}
+.steps{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:6px;font-size:12px;color:#b9a9b1}
+.steps i{display:block;height:4px;border-radius:3px;background:#4a3a42;margin-bottom:7px}
+.steps .done{color:#fff}
+.steps .done i{background:#ff8fbb}
+.steps .now{font-weight:700;color:#ffb4cf}
+.stars button{font-size:30px;color:#d9d2d5;width:44px;height:44px}
+.stars .lit{color:#e0a100}
+
+/* ---------- inbox ---------- */
+.inbox3{display:grid;grid-template-columns:310px minmax(0,1fr) 290px;gap:20px;align-items:start}
+.convrow{align-items:flex-start;padding-inline:8px;border-radius:12px}
+.convrow.current{background:#fff5f9}
+.convrow .pill{margin-top:7px}
+.back{display:none}
+.threadhead{gap:10px;flex-wrap:wrap}
+.threadhead select{min-height:40px}
+.threadhead button{padding:9px 13px;border-radius:11px;min-height:40px}
+.messages{height:min(50vh,440px)}
+.msgwrap{display:flex;flex-direction:column;align-items:flex-start;margin:12px 0}
+.msgwrap.right{align-items:flex-end}
+.msgwrap .bubble{margin:0}
+.msgwrap .who{margin-top:4px}
+.minicard{display:inline-flex;align-items:center;gap:9px;margin-top:6px;padding:7px 11px 7px 7px;border:1px solid #e9e2e5;border-radius:12px;font-size:13px;font-weight:500;background:#fff}
+.minicard .item{width:30px;height:38px;border-radius:7px}
+.replybox{border-top:1px solid var(--l);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.replybox label{margin:0;font-size:13px;color:var(--m)}
+.replybox textarea{margin:0}
+.replybox button{padding:10px 14px;border-radius:11px;min-height:42px}
+.panelsec{border-top:1px solid var(--l);margin-top:16px;padding-top:14px}
+.panelsec>small:first-child{margin:0 0 6px;text-transform:uppercase;letter-spacing:.6px;font-size:11.5px}
+.panelsec p{color:#343c52;font-size:14px}
+.panelsec form{margin-top:8px}
+.panelsec form input{padding:10px}
+.big{font-size:24px;letter-spacing:-.6px}
+
+/* ---------- orders ---------- */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.tiles .card{display:block;text-align:left;padding:18px 20px}
+.tiles strong{font-size:30px;letter-spacing:-1px;display:block;margin-top:4px}
+.tiles small{margin:0}
+.tiles .dark{background:#291a22;color:#fff;border-color:#291a22}
+.tiles .dark small{color:#ffb4cf}
+.tiles .dark:hover{color:#fff}
+.toolbar{margin-bottom:16px;gap:12px}
+.tablecard{padding:6px 10px;overflow-x:auto}
+.otable{width:100%;min-width:860px;border-collapse:separate;border-spacing:0;font-size:14px}
+.otable th,.otable td{text-align:left;padding:13px 12px;border-bottom:1px solid var(--l);vertical-align:middle}
+.otable thead th{font-size:12px;font-weight:600;color:var(--m);text-transform:uppercase;letter-spacing:.5px}
+.otable tbody tr{cursor:pointer}
+.otable tbody tr:hover{background:#fff8fb}
+.otable tbody tr:last-child td,.otable tbody tr:last-child th{border-bottom:0}
+.otable .num{text-align:right}
+.otable small{margin-top:2px}
+.otable button{padding:9px 13px;border-radius:11px;min-height:40px;white-space:nowrap}
+.only-narrow{display:none}
+
+/* ---------- AI training ---------- */
+.setup{list-style:none;margin:-8px 0 22px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.setup li{display:flex;align-items:center;gap:8px;padding:8px 13px 8px 8px;border-radius:22px;background:#fff;border:1px solid #e9ecf2;font-size:13.5px;color:#566076}
+.setup i{font-style:normal;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#eef0f4;font-size:12px;font-weight:650}
+.setup .ok{color:#087950}
+.setup .ok i{background:#e6f8ef}
+.setup .cur{background:#291a22;color:#fff;border-color:#291a22;font-weight:600}
+.setup .cur i{background:#ff8fbb;color:#291a22}
+.train{grid-template-columns:minmax(0,1.6fr) minmax(300px,1fr)}
+.draft{border:1px solid #e9e2e5;border-radius:16px;padding:16px;margin-top:14px}
+.draft label{margin:12px 0}
+.draft.conflict{border-color:#e3a6c0;background:#fffafc}
+.draft button{padding:10px 16px;border-radius:11px;min-height:42px}
+.warn{color:#a3074f;font-weight:550;margin:10px 0}
+.card form button.primary:not(.wide){padding:10px 16px}
+.rules .line{gap:10px;font-size:14.5px}
+#practiceOut{margin-top:6px}
+#practiceOut .bubble{margin:8px 0 0}
+
+/* ---------- AI agent ---------- */
+.agentlog{height:min(52vh,470px)}
+.acard{max-width:440px;margin-top:8px}
+.acard .kind{color:var(--b);text-transform:uppercase;letter-spacing:.6px;font-size:11.5px;font-weight:650}
+.acard p{color:#343c52;font-size:14px}
+.acard button{padding:10px 18px;border-radius:11px;min-height:42px}
+.agent .line{padding:11px 0;font-size:14px}
+.agent form{margin-top:4px}
+.mic{background:var(--b);color:#fff;border-color:var(--b);width:44px;height:44px}
+.mic:hover{color:#fff}
+.brief{background:#291a22;color:#fff;border-color:#291a22}
+.brief small{color:#ffb4cf;margin:0 0 8px}
+.brief p{color:#e2d5db;margin:8px 0 14px}
+
+@media(max-width:1250px){.inbox3{grid-template-columns:300px minmax(0,1fr)}.inbox3>.card:last-child{grid-column:2}}
+@media(max-width:980px){.inbox3{grid-template-columns:1fr}.inbox3>.card:last-child{grid-column:auto}.inbox3 .hide{display:none}.back{display:inline-flex}.train{grid-template-columns:1fr}.messages{height:44dvh}}
+@media(max-width:740px){
+.only-wide{display:none}.only-narrow{display:block}
+.tiles{gap:8px}.tiles .card{padding:13px}.tiles strong{font-size:24px}
+.toolbar .row{width:100%}.toolbar input{flex:1;width:auto!important}
+.setup li{font-size:12.5px;padding:6px 10px 6px 6px}
+.two{grid-template-columns:1fr;gap:0}
+.cchat{border:0}.headact .livejump{margin:0;padding:7px 10px;font-size:13px}
+.trackhead h1{font-size:32px}
+header.spread{flex-wrap:wrap;gap:8px}
+.lead{margin-top:-6px}
+}
+
+/* fixes after testing */
+.chips button,.tabs button{flex:none}
+.toolbar .tabs{max-width:100%}
+.card>h2+p,.card>h2+form,.card>h2+.line{margin-top:8px}
+.card>p+button,.card>p+form,.card>p+label{margin-top:12px}
+.track .card>p+.line{margin-top:14px}
+
+/* Storefront button beside Interfaces */
+.storebtn{gap:7px;min-height:42px;padding:9px 16px;border-radius:24px;background:var(--b);color:#fff;font-weight:600;white-space:nowrap}
+.storebtn:hover{color:#fff;background:#8c0d40}
+.storebtn.compact{min-height:40px;padding:8px 12px}
+.shopnav .actions>.storebtn{min-height:42px}
+@media(max-width:740px){.storebtn{padding:8px 12px;font-size:13px;min-height:40px}.chead{gap:8px;padding:10px}.chead>.avatar{display:none}.chead .studio{padding:8px 11px;font-size:13px}}
+@media(max-width:740px){.headact .storebtn{display:none}}
