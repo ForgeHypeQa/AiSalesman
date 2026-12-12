@@ -58,7 +58,7 @@ const sequence = [12, 10, 19, 20, 8, 23, 15, 9, 21, 25, 13, 16, 26, 28, 6, 11, 1
 
 // [banner file, headline, button label, category, product the assistant opens on]
 const slides = [
-  ['saree-edit', 'The Saree <em>Edit</em>', 'Shop sarees', 1, 8],
+  ['saree-edit', 'Elegance is <em>power</em>', 'Shop sarees', 1, 8],
   ['winter-layers', 'Winter <em>Layers</em>', 'Shop shawls', 4, 19]
 ];
 
