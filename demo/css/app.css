@@ -175,3 +175,8 @@ header.spread{flex-wrap:wrap;gap:8px}
 .shopnav .actions>.storebtn{min-height:42px}
 @media(max-width:740px){.storebtn{padding:8px 12px;font-size:13px;min-height:40px}.chead{gap:8px;padding:10px}.chead>.avatar{display:none}.chead .studio{padding:8px 11px;font-size:13px}}
 @media(max-width:740px){.headact .storebtn{display:none}}
+
+/* Seller studio button on the storefront, the mirror of the Storefront button */
+.shopnav .actions>.sellerbtn{min-height:42px}
+@media(max-width:740px){.shopnav .actions{gap:10px}.shopnav .actions>.sellerbtn{min-height:36px;padding:7px 10px;font-size:12px;gap:5px}.sellerbtn svg{width:15px;height:15px}}
+@media(max-width:400px){.shopnav .actions>button[aria-label=Wishlist]{display:none}}
