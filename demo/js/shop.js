@@ -8,7 +8,7 @@ const bagCount = () => Object.values(UI.bag).reduce((s, x) => s + x, 0);
 function shop() {
   root.innerHTML = `<div class="boutique">
 <div class="shopnav wrap">${logo()}<div class="row categories">${cats.slice(1).map((k, j) => btn(k, 'choose(' + (j + 1) + ')', '')).join('')}${btn('Visit us', 'visit()', '')}</div>
-<div class="row actions"><button aria-label="Search" onclick="finder()">${glass}</button><button aria-label="Wishlist" onclick="wishlist()"><span id="savedIcon" class="${UI.saved.size ? 'liked' : ''}">${heart}</span></button><button aria-label="Shopping bag" class="bag" onclick="cart()">${ic(2, 22)}<span>${bagCount()}</span></button>${btn('Interfaces ▾', 'interfaceMenu()', 'studio')}</div></div>
+<div class="row actions"><button aria-label="Search" onclick="finder()">${glass}</button><button aria-label="Wishlist" onclick="wishlist()"><span id="savedIcon" class="${UI.saved.size ? 'liked' : ''}">${heart}</span></button><button aria-label="Shopping bag" class="bag" onclick="cart()">${ic(2, 22)}<span>${bagCount()}</span></button><button class="storebtn sellerbtn" onclick="go('overview')">${ic(0, 17)}<span>Seller studio</span></button>${btn('Interfaces ▾', 'interfaceMenu()', 'studio')}</div></div>
 <section class="hero" id="banner"></section>
 <div class="wrap"><section id="collection"></section>
 <div class="shopfoot spread"><div><h2>Visit ${esc(SHOP.name)}</h2>${contact()}</div><div>${btn('Open seller studio ' + ic(11, 16), "go('overview')", 'blue')}<small>Boutique demo by ForgeHype Qatar. Model styling is AI-generated. Pricing, inventory, orders and the assistant's replies are simulated.</small></div></div>
