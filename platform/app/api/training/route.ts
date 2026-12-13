@@ -30,5 +30,7 @@ export async function GET() {
     channels: (channels.data ?? []).map((c) => ({ ...c, job: latest.get(c.id) ?? null })),
     ai: { ready: aiConfigured() },
     canManage: session.shop.role !== 'agent',
+    // With a scheduler set up (CRON_SECRET), imports continue while the page is closed.
+    background: Boolean(process.env.CRON_SECRET),
   });
 }

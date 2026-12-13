@@ -42,6 +42,7 @@ interface Data {
   channels: ChannelRow[];
   ai: { ready: boolean };
   canManage: boolean;
+  background: boolean;
 }
 interface PairRow {
   id: string;
@@ -351,8 +352,10 @@ export function Training() {
               </label>
             )}
             <p className="muted small">
-              Importing runs in the background; you can leave this page. Meta shares only the 20 most recent messages of each chat. Importing
-              again never creates duplicates.
+              {data.background
+                ? 'Importing continues in the background; you can leave this page.'
+                : 'Keep this page open while importing. If you leave, it continues from where it stopped when you come back.'}{' '}
+              Meta shares only the 20 most recent messages of each chat. Importing again never creates duplicates.
             </p>
           </>
         )}
