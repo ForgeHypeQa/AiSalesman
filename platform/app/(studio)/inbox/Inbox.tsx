@@ -125,6 +125,15 @@ export function Inbox({ shopId, userId }: { shopId: string; userId: string }) {
     };
   }, [live, refresh]);
 
+  // A link such as /inbox?c=<thread id> (used by the training screen) opens that thread directly.
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get('c');
+    if (id && /^[0-9a-f-]{36}$/i.test(id)) {
+      setSelected(id);
+      loadThread(id);
+    }
+  }, [loadThread]);
+
   const messageCount = thread?.messages.length ?? 0;
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ block: 'end' });

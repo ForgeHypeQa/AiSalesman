@@ -160,12 +160,14 @@ h1, h2, h3, p { margin: 0; }
 /* ---------- phones ---------- */
 @media (max-width: 820px) {
   .shell { flex-direction: column; }
-  .side { flex: none; flex-direction: row; align-items: center; padding: 8px 12px; gap: 6px; }
-  .side .brand { padding: 0 6px 0 2px; font-size: 17px; }
-  .side .shopname, .side .spacer { display: none; }
-  .side a.nav { padding: 0 12px; gap: 6px; }
-  .side form { margin-left: auto; }
-  .side .signout { width: auto; padding: 0 12px; }
+  /* Two rows: name and sign-out on top, the menu links below, each link an equal share of the width. */
+  .side { flex: none; flex-direction: row; flex-wrap: wrap; align-items: center; padding: 8px 12px; gap: 4px 6px; }
+  .side .brand { padding: 0 6px 0 2px; font-size: 17px; flex: 1; order: 0; }
+  .side form { order: 0; }
+  .side .shopname { display: none; }
+  .side .spacer { order: 1; flex: 0 0 100%; height: 0; }
+  .side a.nav { order: 2; flex: 1; justify-content: center; padding: 0 8px; min-height: 40px; white-space: nowrap; }
+  .side .signout { width: auto; padding: 0 12px; min-height: 40px; }
   .page { padding: 20px 16px 40px; }
   .list { flex: 1; border-right: 0; }
   .thread { display: none; }
@@ -174,3 +176,45 @@ h1, h2, h3, p { margin: 0; }
   .back { display: inline-flex; min-width: 44px; padding: 0 10px; }
   .msg { max-width: 86%; }
 }
+
+/* ---------- AI training ---------- */
+.page.wide { max-width: 980px; }
+.lead { margin-top: 6px; max-width: 640px; }
+.small { font-size: 13px; }
+.bad { color: var(--danger); }
+.grow { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 3px; }
+.section h2 { display: flex; align-items: center; gap: 10px; }
+.step { display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; }
+.importrow { align-items: flex-start; }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin-top: 6px; max-width: 420px; }
+.progress i { display: block; height: 100%; background: var(--accent); transition: width 0.4s; }
+.period { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.period .input { width: auto; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+.tile { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 4px; }
+.tile strong { font-size: 26px; line-height: 1.1; }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; }
+.topic { text-align: left; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--paper); padding: 12px; display: flex; flex-direction: column; gap: 6px; min-height: 44px; }
+.topic:hover { border-color: var(--ink); }
+.topic[aria-pressed='true'] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); background: var(--bg); }
+.topic .l1 { display: flex; justify-content: space-between; gap: 8px; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--accent); }
+.examples { border-top: 1px solid var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 10px; }
+.exhead { display: flex; justify-content: space-between; gap: 12px; align-items: center; flex-wrap: wrap; }
+.examples h3, .answer h3 { font-size: 16px; }
+.check { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.check input { width: 18px; height: 18px; accent-color: var(--accent); }
+.qa { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.qa p { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 2px; }
+.qa .a { border-left: 3px solid var(--ink); padding-left: 10px; }
+.qa .a.none { border-left-color: var(--danger); color: var(--danger); }
+.qa a { align-self: flex-start; }
+.learnbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.learnbar span { flex: 1; min-width: 220px; }
+.answer { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.answer .l1 { display: flex; justify-content: space-between; gap: 8px; align-items: center; flex-wrap: wrap; }
+.answer .text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.answer .note { background: #fff4ec; border: 1px solid #ffd2b3; border-radius: 6px; padding: 6px 8px; }
+.answer .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+textarea.input { resize: vertical; }
