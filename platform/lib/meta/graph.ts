@@ -17,6 +17,10 @@ export class GraphError extends Error {
   get needsReconnect(): boolean {
     return this.code === 190 || this.code === 102;
   }
+  /** Meta is asking us to slow down. The work should pause and continue later. */
+  get rateLimited(): boolean {
+    return this.status === 429 || [4, 17, 32, 613, 80006].includes(this.code ?? -1);
+  }
 }
 
 const base = () => `https://graph.facebook.com/${graphVersion()}`;
@@ -28,7 +32,7 @@ interface CallOptions {
   body?: unknown;
 }
 
-async function call<T>(path: string, { method = 'GET', token, query = {}, body }: CallOptions = {}): Promise<T> {
+export async function call<T>(path: string, { method = 'GET', token, query = {}, body }: CallOptions = {}): Promise<T> {
   const url = new URL(base() + path);
   for (const [k, v] of Object.entries(query)) url.searchParams.set(k, v);
   const headers: Record<string, string> = {};

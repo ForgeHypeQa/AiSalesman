@@ -41,7 +41,7 @@ export default async function ChannelsPage({ searchParams }: { searchParams: Pro
       <h1>Channels</h1>
 
       {query.welcome && <p className="notice ok">Your shop is ready. Connect a channel below and messages start arriving in the inbox.</p>}
-      {connected > 0 && <p className="notice ok" role="status">Connected {connected} {connected === 1 ? 'channel' : 'channels'}. New messages and comments now arrive in the inbox.</p>}
+      {connected > 0 && <p className="notice ok" role="status">Connected {connected} {connected === 1 ? 'channel' : 'channels'}. New messages and comments now arrive in the inbox, and past chats are being read for <a href="/training">AI training</a>.</p>}
       {taken > 0 && (
         <p className="notice error" role="alert">
           {taken === 1 ? 'One page is' : `${taken} pages are`} already connected to another shop on AiSalesman, so {taken === 1 ? 'it was' : 'they were'} skipped. Disconnect there first.

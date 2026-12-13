@@ -69,6 +69,15 @@ export async function GET(request: NextRequest) {
         else taken++;
       }
     }
+    // Start reading each newly connected channel's past chats (last 12 months) for the training center.
+    const since = new Date();
+    since.setMonth(since.getMonth() - 12);
+    const { data: social } = await admin.from('channels').select('id').eq('shop_id', session.shop.id).neq('kind', 'webchat');
+    for (const channel of social ?? []) {
+      const { count } = await admin.from('import_jobs').select('id', { count: 'exact', head: true }).eq('channel_id', channel.id);
+      if ((count ?? 0) > 0) continue; // imported before; a reconnect should not start it again
+      await admin.rpc('start_import', { p_shop: session.shop.id, p_channel: channel.id, p_since: since.toISOString(), p_user: session.user.id });
+    }
     return done(`connected=${connected}&taken=${taken}`);
   } catch (error) {
     console.error('[meta connect]', error);
