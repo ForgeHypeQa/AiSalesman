@@ -4,8 +4,13 @@ ForgeHype's AI sales agent for social-commerce shops: one AI assistant that answ
 Facebook, Instagram, WhatsApp and the website, takes orders in the chat, and hands a chat to the
 shop's team when it doesn't know the answer. Built to become a multi-tenant SaaS.
 
-This repository holds the **clickable demo** (front end only, no backend yet), built on the
-Power Ladies boutique portal. The planning material lives in the links under [docs](docs/).
+This repository holds two things:
+
+- [`demo/`](demo/): the **clickable demo** (front end only), built on the Power Ladies boutique portal.
+- [`platform/`](platform/): the **real product**, starting with the unified inbox for Messenger, Instagram,
+  comments and website chat. Setup steps are in [`platform/README.md`](platform/README.md); the database is in [`supabase/`](supabase/).
+
+The planning material lives in the links under [docs](docs/).
 
 ## Open the demo
 
